@@ -1,0 +1,138 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>رحلة الكنز</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:640px;background:#09334a;color:#fff;font:17px/1.6 system-ui;text-align:center;padding:14px}button,a{display:inline-block;font:bold 16px system-ui;border:0;border-radius:16px;color:#123754;background:#fff;padding:13px;margin:5px;text-decoration:none;cursor:pointer;box-shadow:0 4px #06243755}button:active{transform:translateY(3px)}button:disabled{opacity:.72;cursor:default}nav{display:flex;align-items:center;justify-content:space-between}h1,h2,p{margin:10px 0}.gold{background:#ffda75}.sea{position:relative;background:radial-gradient(ellipse at 80% 0%,#86eadb,transparent 60%),linear-gradient(#2bbcc5,#137eaf);border-radius:32px;height:540px;overflow:hidden;margin:14px 0}.sea svg{position:absolute;inset:0;width:100%;height:100%}.isle{position:absolute;width:43%;transform:translate(50%,-50%)!important;margin:0;border-radius:50%;background:#bded99;box-shadow:0 6px #eec879,0 12px #a87346,0 17px 0 5px #ffffff40;padding:5px 0 10px}.isle:disabled{background:#ccdce2;opacity:1}.isle b{display:block;font-size:35px}.current{outline:4px solid white;background:#ffe68c}.panel{background:#f3f9fa;color:#123754;padding:18px;border-radius:24px;margin:16px 0}.opt{width:94%;font-size:22px}.yes{background:#8ee4b0}.no{background:#ffb4ab}.big{font-size:48px}progress{accent-color:#ffca56;width:80%}small{display:block}select{font:inherit;padding:8px}button.current b{animation:bob 2s infinite}@keyframes bob{50%{transform:translateY(-6px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+body{background:var(--sky,#142045);min-height:100vh}canvas{display:block;margin:auto;width:155px;touch-action:none;cursor:grab;filter:drop-shadow(0 10px 7px #09143250)}.stage{background:radial-gradient(ellipse 26% 5% at 50% 85%,#0003 35%,transparent 95%),radial-gradient(circle at 50% 40%,#ffffff38,transparent 65%);position:relative}.stage small{font-size:13px}.play canvas{width:95px}.sea{background:linear-gradient(140deg,#ffffff34,#ffffff0d);height:465px;border:1px solid #ffffff50}.isle{border-radius:24px;box-shadow:0 5px #65926c}.isle:disabled{background:#ffffffcf;box-shadow:0 5px #ffffff44}.kid2 .opt{width:43%;font-size:44px;padding:20px 3px}.kid2 .panel{padding:12px}.kid0 .panel h2{font-size:21px}.opt{box-shadow:0 3px #12375425}.panel{margin:8px 0}.stage h2{font-size:21px;margin:0}nav strong{font-size:15px}nav button,nav a{padding:10px}body{background-attachment:fixed}.garden{display:grid;grid-template-columns:repeat(3,1fr);margin:12px auto;max-width:450px}.garden b{display:block;font-size:35px}.garden button{padding:10px 1px}.go{font-size:23px;width:min(85%,350px)}.lights{font-size:28px}.tiny{background:#fff7ea;color:#552454;border-radius:32px;padding:14px;font-size:22px}.target{font:bold 82px/1.45 system-ui}.target.count{font-size:clamp(38px,14vw,64px)}.pair{display:flex;justify-content:center}.pair button{width:46%;height:clamp(105px,31vw,150px);font-size:clamp(54px,17vw,80px);padding:0;border:3px solid #efcfe5}.pair .dots{font-size:clamp(21px,6vw,36px);color:#773bad}.pair .fade{opacity:.44}.pair button:disabled{opacity:1}.kid2 .play canvas{width:105px}.kid2 .stage:not(.play) canvas{width:175px}@media(max-height:670px){.kid2 .play canvas{width:65px}.target{line-height:1.2}.tiny{padding:6px}}</style><main id="app"></main><script>
+function renderHero(canvas,id,angle,t,cheer){
+const w=240,h=300,ctx=canvas.getContext('2d'),pic=ctx.createImageData(w,h),px=pic.data,depth=new Float32Array(w*h).fill(-999),c=Math.cos(angle),sn=Math.sin(angle),jump=cheer?Math.abs(Math.sin(t*5))*19:2*Math.sin(t*2);
+function ball(x,y,z,a,b,d,color){
+let X=120+x*c+z*sn,Y=y-jump,Z=z*c-x*sn,A=sn*sn/(a*a)+c*c/(d*d),B=sn*c*(1/(d*d)-1/(a*a)),R=Math.hypot(a*c,d*sn);
+for(let j=Math.max(0,Math.floor(Y-b));j<=Math.min(h-1,Y+b);j++){
+let v=(j-Y)/b;
+for(let k=Math.max(0,Math.floor(X-R));k<=Math.min(w-1,X+R);k++){
+let u=k-X,f=1-v*v-u*u/(R*R);if(f<0)continue;
+let dz=Math.sqrt(f/A)-B*u/A,l=j*w+k;if(Z+dz<depth[l])continue;depth[l]=Z+dz;
+let nx=u*(c*c/(a*a)+sn*sn/(d*d))+B*dz,ny=v/b,nz=A*dz+B*u,L=Math.sqrt(nx*nx+ny*ny+nz*nz),li=.68+.39*(-.45*nx-.65*ny+.61*nz)/L,shine=28*Math.pow(Math.max(0,(-.24*nx-.36*ny+.901*nz)/L),18)+13*(1-nz/L);
+for(let m=0;m<3;m++)px[4*l+m]=((color>>(16-8*m))&255)*li+shine;px[4*l+3]=255
+}}}
+let skin=0xffba87,hair=id===2?0x57283b:0x362136,ink=0x241937,coat=[0x7956e9,0x009dac,0xff578c][id],gold=0xffbb37,white=0xfff9ef,head=id===2?122:105;
+ball(0,185,-27,43,48,24,gold);
+for(let k of [-1,1]){
+ball(k*18,242,0,15,31,15,ink);ball(k*19,267,7,21,14,27,white);ball(k*19,263,10,20,11,26,coat);
+let wave=k===1||cheer,dy=wave?Math.sin(t*5)*7:0;
+for(let n=0;n<=9;n++)ball(k*(32+n*4),177+n*(wave?-3:4)+dy*n/9,0,12,13,12,n>7?skin:coat);
+}
+ball(0,188,0,42,48,33,coat);ball(0,163,0,46,16,39,gold);
+ball(0,192,33,14,14,5,white);ball(0,192,38,9,9,3,gold);
+ball(0,head-9,-12,67,66,60,hair);
+for(let k of [-1,1]){
+if(id!==1)ball(k*55,head+(id===2?-39:20),-26,27,id===2?27:51,31,hair);
+ball(k*57,head+9,0,11,15,10,skin)}
+ball(0,head,0,60,56,53,skin);
+for(let k of [-1,1]){
+ball(k*25,head-42,27,35,17,22,hair);
+ball(k*54,head-17,14,10,26,14,hair);
+ball(k*32,head+19,41,10,5,3,0xff867b);
+let blink=Math.sin(t*2)>.992;
+ball(k*22,head+6,49,7,blink?1:10,5,ink);
+if(!blink)ball(k*22-2,head+2,54,2.6,2.6,2,white);
+ball(k*22,head-10,48,9,2,3,hair)}
+for(let n=-9;n<=9;n++)ball(n,head+26-n*n*.054,47,2,2,2,0x8c3945);
+if(id===1){ball(0,63,-3,70,34,63,coat);ball(0,66,45,65,7,39,gold)}
+if(id===0){ball(0,54,0,82,9,76,gold);ball(0,46,0,58,23,53,0xffd680);ball(0,50,0,59,8,54,coat)}
+if(id===2){for(let k of [-1,1])ball(39+11*k,75,43,14,14,7,coat);ball(39,75,50,8,8,6,gold)}
+if(id===2){for(let k of [-1,1]){ball(k*34,143,43,7,4,3,0xff748f);ball(k*22,128,49,8,11,6,ink);ball(k*22-2,124,55,3,3,2,white)}ball(-14,192,32,8,9,5,white);ball(14,192,32,8,9,5,white);ball(0,192,42,7,7,3,0xff769c)}
+ctx.putImageData(pic,0,0)}
+function animateHero(){
+let cv=document.querySelector('canvas');if(!cv)return;let angle=0,last=-100,drag=null,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+cv.onpointerdown=e=>{drag=e.clientX;cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(drag!==null){angle+=(e.clientX-drag)*.023;drag=e.clientX;if(still)renderHero(cv,i,angle,0,false)}};
+cv.onpointerup=cv.onpointercancel=()=>drag=null;
+function frame(ms){if(!cv.isConnected)return;if(ms-last>65){last=ms;renderHero(cv,i,angle+(still?0:Math.sin(ms/900)*.22),still?0:ms/1000,s.run?.answer===1)}if(!still)requestAnimationFrame(frame)}frame(0)}
+const app=document.querySelector('main'),names=['سكينة','عبود','رغد'],faces=['👧🏻','👦🏻','👧🏽'],places=['جزيرة الكلمات','قلعة القواعد','غابة الأصوات','مكتبة الأسرار','محطة العلوم'],icons=['🏝️','🏰','🌳','📚','🚀'],themes=['أسرار المحيط','درب الأبطال','حديقة الحيوانات'],pets=['','🐬','🐯','🐰','👑'];
+const banks=[
+['بارد|cold|hot|dry;حار|hot|cold|busy;كبير|big|dry|sunny;جاف|dry|cold|big;لذيذ|tasty|busy|windy',
+'Uranus is ___ than Earth. (cold)|colder|cold|coldest;Jupiter is ___ than Saturn. (big)|bigger|big|biger;My bike is ___ bulky than the cars. (أقل)|less|least|little;My town is ___ peaceful than the city. (أكثر)|more|most|much;This pizza is ___ than that pizza. (tasty)|tastier|tastyer|tasty',
+'b__t 🚤|oa|oe|ee;t__ 🦶|oe|oa|ai;g__t 🐐|oa|oe|oo;Plural of toe → t__s|oe|oa|ou;r__d 🛣️|oa|oe|ee',
+'Mia packed a torch before entering a dark cave. Why?|To see inside|To swim|To eat;Ali missed the bus, so he walked. How did he travel?|On foot|By bus|By car;Sara fed the cat before school. What came first?|Feeding the cat|School|Lunch;The path was wet after the rain. Why was it wet?|It rained|It was sunny|It was long;Tom whispered so the baby could sleep. How did Tom speak?|Quietly|Loudly|Angrily',
+'Which is a producer?|Grass|Rabbit|Fox;Which organ pumps blood?|Heart|Lungs|Brain;Water freezes into…|Ice|Steam|Air;Which planet is closest to the Sun?|Mercury|Earth|Mars;Which animal is a mammal?|Whale|Shark|Eagle'],
+['بارد|cold|hot|big;حار|hot|cold|dry;كبير|big|dry|hot;جاف|dry|cold|big;لذيذ|tasty|big|dry',
+'I ___ happy.|am|is|are;She ___ tall.|is|are|am;We ___ friends.|are|is|am;___ apple|An|A|Two;Two ___|cats|cat|a cat',
+'🐈 _at|c|b|m;🐶 _og|d|p|f;☀️ _un|s|t|r;🐟 _ish|f|d|k;⚽ _all|b|m|t',
+'ذهب سالم إلى الحديقة. أين ذهب؟|الحديقة|البيت|المدرسة;قرأ فهد قصة قبل النوم. ماذا قرأ؟|قصة|رسالة|صحيفة;سقى عمر الزهرة لأنها ذبلت. لماذا سقاها؟|ذبلت|كبرت|تفتحت;ركض الأرنب ولحقت به السلحفاة. من ركض أولًا؟|الأرنب|السلحفاة|الأسد;رسمت نور قمرًا أصفر. ما لونه؟|أصفر|أزرق|أخضر',
+'أيها كوكب؟|الأرض|الشمس|القمر;بماذا نسمع؟|الأذن|العين|الأنف;أيها يبيض؟|الدجاجة|القطة|البقرة;ماذا نشرب عند العطش؟|الماء|الرمل|الملح;ما مصدر ضوء النهار؟|الشمس|القمر|النجوم البعيدة'],
+['أين الأرنب؟|🐰|🐱|🐸;أين القطة؟|🐱|🐶|🦁;أين الأسد؟|🦁|🐸|🐰;أين السمكة؟|🐟|🐶|🐱;أين الفيل؟|🐘|🐰|🐱',
+'أول حرف من رَغَد|ر|ز|د;أول حرف من بَطّة|ب|ت|ث;أول حرف من سَمكة|س|ش|ص;أول حرف من مَوز|م|ن|و;أول حرف من حِصان|ح|خ|ج',
+'🐰 أَرْنَب • أين الراء؟|ر|ز|ب;🌹 وَرْد • أين الراء؟|ر|و|د;🌙 قَمَر • أين الراء؟|ر|ق|م;🍇 عِنَب • أين الباء؟|ب|ن|ع;🐟 سَمَك • أين السين؟|س|م|ك',
+'رأت رغد قطة. ماذا رأت؟|🐱|🐶|🐰;أكل أرنب جزرة. ماذا أكل؟|🥕|🍏|🍌;طار عصفور. من طار؟|🐦|🐘|🐰;نام أسد. من نام؟|🦁|🐱|🐸;قطفت رغد وردة. ماذا قطفت؟|🌹|🌳|🍏',
+'من يسبح في البحر؟|🐟|🐘|🐈;من له خرطوم؟|🐘|🐰|🐟;من يطير؟|🐦|🐘|🐈;من له أذنان طويلتان؟|🐰|🐟|🐍;من يزأر؟|🦁|🐦|🐟']
+].map(b=>b.flatMap((s,j)=>s.split(';').map((v,k)=>({id:j*5+k,p:v.split('|')}))));
+banks[0].slice(15,20).forEach((q,k)=>q.p=[
+['The footprints led to the river. On the far bank, Mia saw the same muddy prints. What probably happened?','Someone crossed the river','The river dried up','Mia lost her shoes'],
+['The gate closes at noon. It takes 20 minutes to walk there. We leave at 11:45. What happens?','We arrive five minutes late','We arrive on time','We arrive five minutes early'],
+['Noor held her breath as she opened the envelope. Then she jumped and hugged her sister. What was inside?','Good news','A missing key','A shopping list'],
+['A wet umbrella stood by the door, but the street was dry when Ali left. What is most likely?','It rained while Ali was away','Ali broke the umbrella','It snowed indoors'],
+['Tom tiptoed past the cot and closed the door gently. Why?','To keep the baby asleep','To wake everyone up','To find his shoes']][k]);
+banks[1][18].p=['انطلق الأرنب ثم تبعته السلحفاة. من انطلق أولًا؟','الأرنب','السلحفاة','الأسد'];
+const rows=['🐰🐱🐘🐠🦋','🔴🟡🟢🔵🟣','⭐🔺🟦⚪💜','رغدبم','🍎🐥🌼🐟🍓'];
+banks[2]=rows.flatMap((row,j)=>Array.from(row,(v,k)=>{
+let arr=Array.from(row),n=k%3+1;
+return {id:5*j+k,p:j===4?[v.repeat(n),'●'.repeat(n),'●'.repeat(n%3+1),'●'.repeat((n+1)%3+1)]:[v,v,arr[(k+1)%5],arr[(k+3)%5]]}
+}));
+function garden(){
+let h='<h2>حديقة رغد 🌷</h2>'+hero()+button(s.run?'▶ نكمّل اللعب':s.level===6?'🔄 نلعب من جديد':'▶ هيا نلعب',s.run?'ask()':'start('+(s.level%6)+')','gold go');
+if(!s.run&&s.task)h+=button('💌 من بابا','start(-2)');
+if(!s.run&&due().length)h+=button('🌱 نتذكّر','start(-1)');
+h+='<div class="garden">'+labels[2].map((v,j)=>'<button '+(j>s.level?'disabled':'onclick="start('+j+')"')+'><b>'+['🐰','🎨','⭐','ر','🍎','🎈'][j]+'</b>'+v+(j<s.level?' ✓':j>s.level?' 🔒':'')+'</button>').join('')+'</div>';
+show(h+button('🪙 '+s.coins+' المتجر','shop()')+button('لوحة بابا','dad()')+'<div>'+button('سكينة','choose(0)')+button('عبود','choose(1)')+'</div>')}
+function tiny(){
+let r=s.run,q=banks[2][r.ids[r.idx]],count=q.id>=20;
+if(!r.options){r.options=mix([1,Math.random()<.5?2:3]);save()}
+let done=r.answer===1;
+show('<div class="lights">'+Array.from(r.ids,(_,j)=>j<r.idx+Number(done)?'⭐':'○').join(' ')+'</div>'+hero(true)+'<div class="tiny"><strong>'+(done?'أحسنتِ يا رغد!':r.retry?'جرّبي مرة ثانية 💗':count?'كم واحدة؟ اختاري نفس العدد':'اختاري مثلي')+'</strong><div class="target '+(count?'count':'')+'">'+q.p[0]+'</div><div class="pair">'+r.options.map(k=>'<button '+(done?'disabled':'onclick="answer('+k+')"')+' class="'+(done&&k===1?'yes':r.retry===k?'fade':'')+(count?' dots':'')+'">'+q.p[k]+'</button>').join('')+'</div></div>'+(done?button('التالي ⬅','next()','go gold'):''));
+started=Date.now()}
+let i=location.search?Number(location.search.slice(1)):2;if(![0,1,2].includes(i))i=0;
+let storage;try{storage=localStorage;storage.setItem('questCheck','1');storage.removeItem('questCheck')}catch{storage={getItem:k=>storage[k],setItem:(k,v)=>storage[k]=v};app.insertAdjacentHTML('beforebegin','<small>التقدم مؤقت في هذا المتصفح</small>')}
+const key=n=>n===2?'raghad-four-v1':'treasure1:'+n,read=n=>JSON.parse(storage.getItem(key(n))||'null')||{coins:0,owned:[0],pet:0,level:0,stats:{},days:{}},day=()=>new Date().toLocaleDateString('sv-SE'),save=()=>storage.setItem(key(i),JSON.stringify(s)),button=(label,fn,c='')=>'<button class="'+c+'" onclick="'+fn+'">'+label+'</button>';
+if(!storage.getItem(key(2))&&storage.getItem('treasure1:2')){
+let {coins,owned,pet}=JSON.parse(storage.getItem('treasure1:2'));storage.setItem(key(2),JSON.stringify({...read(2),coins,owned,pet}))}
+let s=read(i),audio,started;
+function show(html){document.body.className='kid'+i;document.body.style.setProperty('--sky',['linear-gradient(155deg,#493388,#152651)','linear-gradient(155deg,#00696c,#052e4d)','linear-gradient(155deg,#983c69,#522f74)'][i]);if(audio)audio.pause();app.innerHTML='<nav><a href="https://anesthesiologist20.github.io/kids-learn-2/">كيدز ٢</a><strong>'+names[i]+' '+pets[s.pet]+'</strong>'+button('الخريطة','map()')+'</nav>'+html;scrollTo(0,0);animateHero()}
+function due(){return banks[i].filter(q=>s.stats[q.id]?.next<=Date.now())}
+function hero(play=false){return '<div class="stage '+(play?'play':'')+'"><canvas width="240" height="300" aria-label="شخصية ثلاثية الأبعاد"></canvas>'+(play?'':'<small>حرّك الشخصية بإصبعك</small>')+'</div>'}
+const labels=[['شفرة الكلمات','لغز المقارنة','الرمز المفقود','أدلة المحققة','مختبر الفضاء','اللغز الأخير'],['سباق الكلمات','جسر الجمل','الحرف الناقص','اقرأ واكتشف','نادي العلوم','كأس الأبطال'],['الحيوانات','الألوان','الأشكال','حروف رغد','نعدّ معًا','حفلة الغابة']];
+function map(){places.splice(0,5,...labels[i].slice(0,5));if(i===2)return garden();let h='<h2>'+themes[i]+' · 🪙 '+s.coins+'</h2>'+names.map((n,j)=>button(n,'choose('+j+')',j===i?'gold':'')).join('');
+h+=hero()+(!s.run?button(s.level===6?'العب من جديد':('ابدأ · '+labels[i][s.level]),'start('+(s.level%6)+')','gold'):'');if(s.task)h+=button('💌 تحدي بابا · '+s.task.length,'start(-2)','gold');
+if(s.run)h+=button('تابع الجولة المحفوظة','ask()','gold');
+if(due().length)h+=button('مراجعة اليوم · '+due().length,'start(-1)');
+h+='<div class="sea"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M74 10 L26 26 74 42 26 58 74 74 26 90" stroke="#fff9" stroke-width="1.2" stroke-dasharray="2 2" fill="none"/></svg>';
+[...places,labels[i][5]].forEach((n,j)=>h+='<button style="right:'+(j%2?74:26)+'%;top:'+(10+j*16)+'%" class="isle '+(j===s.level?'current':'')+'" '+(j>s.level?'disabled':'onclick="start('+j+')"')+'><b>'+(j>s.level?'🔒':(i===2?['🐇','🦋','🌻','📖','🐣','🎈'][j]:icons[j]||'🏆'))+'</b>'+ (j<s.level?'✓ ':'')+(i===2&&j===1?'قلعة الحروف':n)+'</button>');
+show(h+'</div>'+(s.level===6?'🏆 اكتملت الرحلة!':['للفتح ٤ من ٥ · النهائي ٨ من ١٠','للفتح ٣ من ٤ · النهائي ٦ من ٨','للفتح ٢ من ٣ · النهائي ٣ من ٥'][i])+'<div>'+button('🎁 المتجر','shop()')+button('لوحة بابا','dad()')+'</div>')}
+function choose(j){i=j;s=read(i);history.replaceState(null,'','?'+i);map()}
+function shop(){show('<h2>رصيدك 🪙 '+s.coins+'</h2>'+pets.map((p,j)=>button((p||'بدون رفيق')+(s.owned.includes(j)?' ✓':' · ٥ 🪙'),'buy('+j+')')).join(''))}
+function buy(j){if(!s.owned.includes(j)){if(s.coins<5)return alert('اجمع ٥ عملات أولًا');s.coins-=5;s.owned.push(j)}s.pet=j;save();map()}
+
+function mix(a){return a.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
+function weak(j){return mix(banks[i].filter(q=>j<0||Math.floor(q.id/5)===j)).sort((a,b)=>(s.stats[a.id]?.streak||0)-(s.stats[b.id]?.streak||0)).map(q=>q.id)}
+function start(j){if(s.level===6&&j===0&&!s.run){if(!confirm('بدء رحلة جديدة مع الاحتفاظ بالعملات وسجل التعلّم؟'))return;s.level=0;}if(s.run&&!confirm('استبدال الجولة المحفوظة؟'))return;
+let ids=j===-2?s.task:j===-1?due().map(q=>q.id):weak(j===5?-1:j).slice(0,j===5?[10,8,5][i]:[5,4,3][i]);
+if(i===2)ids=ids.slice(0,3);s.run={j,ids,idx:0,score:0,miss:[]};save();ask()}
+function ask(){if(i===2)return tiny();let r=s.run,q=banks[i][r.ids[r.idx]],p=q.p,done=!!r.answer;if(!r.options){r.options=mix(i===2?[1,Math.random()<.5?2:3]:[1,2,3]);save()}
+show(hero(true)+'<h3>'+(places[r.j]||({5:labels[i][5],'-1':'مراجعة اليوم','-2':'تحدي بابا'})[r.j])+' · '+(r.idx+1)+' / '+r.ids.length+'</h3><progress max="'+r.ids.length+'" value="'+(r.idx+Number(done))+'"></progress><section class="panel"><h2 dir="auto">'+p[0]+'</h2>'+r.options.map(k=>'<button dir="auto" class="opt '+(done?k===1?'yes':k===r.answer?'no':'':'')+'" '+(done?'disabled':'onclick="answer('+k+')"')+'>'+p[k]+'</button>').join('')+(done?'<h3>'+(r.answer===1?'أحسنت! 🪙 +١':'الصحيح هو '+p[1])+'</h3>'+(i!==2&&(q.id<5||i===0&&q.id<10)?button('🔊 Heart · بطيء جدًا','hear('+q.id+')'):'')+button('التالي ←','next()','gold'):'')+'</section>');started=Date.now()}
+function hear(id){if(audio)audio.pause();audio=new Audio('https://anesthesiologist20.github.io/kids-learn-2/sakinah/audio/adjective/heart/'+(id<5?'vocab-'+id+'-base':'answer-o'+(id-5))+'.mp3');audio.playbackRate=.65;audio.play().catch(()=>{if(audio.error)alert('تعذر تشغيل التسجيل')})}
+function answer(k){let r=s.run;if(r.answer)return;r.answer=k;let id=r.ids[r.idx],st=s.stats[id]??={streak:0,n:0,ok:0},d=s.days[day()]??={n:0,ok:0,ms:0};d.ms+=Math.min(90000,Date.now()-started);st.n++;d.n++;
+if(i===2&&k!==1){r.retry=k;delete r.answer;st.streak=0;st.next=Date.now();save();return ask()}
+if(i===2&&r.retry){st.ok++;d.ok++;r.score++;s.coins++;st.next=Date.now()+86400000;save();return ask()}
+if(k===1){st.streak++;st.ok++;d.ok++;s.coins++;r.score++}else{st.streak=0;r.miss.push(id)}
+st.next=Date.now()+[0,1,3,7][Math.min(3,st.streak)]*86400000;save();ask()}
+function next(){let r=s.run;delete r.answer;delete r.options;delete r.retry;if(++r.idx<r.ids.length){save();return ask()}
+let win=r.score>=Math.ceil(r.ids.length*[.8,.75,.6][i]),unlock=win&&r.j===s.level;if(unlock)s.level++;
+if(r.j===-2){s.result=r.score+' / '+r.ids.length;s.task=null}
+delete s.run;save();if(i===2)return show(hero()+'<h1>أحسنتِ يا رغد!</h1><div class="lights">'+"⭐".repeat(r.ids.length)+"</div>"+button("🌷 الحديقة","map()","gold go")+(r.j>=0?button("🔄 مرّة ثانية","start("+r.j+")"):""));show('<section class="panel"><div class="big">'+(unlock?'🎁':'🌟')+'</div><h1>'+r.score+' من '+r.ids.length+'</h1>'+(unlock?s.level===6?'🏆 أنهيت الرحلة!':'فتحت '+(places[s.level]||labels[i][5]):'انتهت الجولة')+r.miss.map(id=>'<p dir="auto">'+banks[i][id].p.slice(0,2).join(' ← ')+'</p>').join('')+'</section>'+(due().length?button('راجع الآن','start(-1)'):'')+button('عودة للخريطة','map()','gold'))}
+function dad(){places.splice(0,5,...labels[i].slice(0,5));let h='<h2>لوحة بابا</h2><small>نشاط المغامرة على هذا الجهاز والمتصفح فقط</small>'+names.map((n,j)=>button(n,'parentView('+j+')',i===j?'gold':'')).join('')+'<section class="panel"><h3>'+names[i]+' · الإجابات الصحيحة</h3>';
+places.forEach((p,j)=>{let a=weak(j).map(id=>s.stats[id]).filter(Boolean),n=a.reduce((t,v)=>t+v.n,0);h+='<p>'+p+' · '+(n?Math.round(100*a.reduce((t,v)=>t+v.ok,0)/n)+'٪':'لم يبدأ')+'</p>'});
+h+='<h3>آخر ٧ أيام</h3>';for(let j=6;j>=0;j--){let dt=new Date(Date.now()-86400000*j).toLocaleDateString('sv-SE'),d=s.days[dt];if(d)h+='<div>'+dt+' · '+d.ok+' من '+d.n+' · '+Math.round(d.ms/1000)+' ث</div>'}
+h+='<small>وقت الإجابة التقريبي بحد ٩٠ ثانية للسؤال</small><h3>تحتاج مراجعة</h3>'+banks[i].filter(q=>s.stats[q.id]?.streak===0).map(q=>q.p[0]).join(' • ')+'<h3>تحدي بابا</h3>'+(s.task?'بانتظار الحل':s.result||'')+'<div><select id="subject"><option value="-1">مراجعة مخصصة</option>'+places.map((p,j)=>'<option value="'+j+'">'+p+'</option>').join('')+'</select>'+button('تعيين التحدي','assign()','gold')+'</div></section>';show(h)}
+function parentView(j){choose(j);dad()}
+function assign(){if(s.run?.j===-2)return alert('يوجد تحدٍ قيد الحل');s.task=weak(+document.querySelector('#subject').value).slice(0,i===2?3:10);save();dad()}
+map()
+</script></html>

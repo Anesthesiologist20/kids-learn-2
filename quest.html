@@ -1,0 +1,61 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>رحلة الكنز</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:640px;background:#09334a;color:#fff;font:17px/1.6 system-ui;text-align:center;padding:14px}button,a{display:inline-block;font:bold 16px system-ui;border:0;border-radius:16px;color:#123754;background:#fff;padding:13px;margin:5px;text-decoration:none;cursor:pointer;box-shadow:0 4px #06243755}button:active{transform:translateY(3px)}button:disabled{opacity:.72;cursor:default}nav{display:flex;align-items:center;justify-content:space-between}h1,h2,p{margin:10px 0}.gold{background:#ffda75}.sea{position:relative;background:radial-gradient(ellipse at 80% 0%,#86eadb,transparent 60%),linear-gradient(#2bbcc5,#137eaf);border-radius:32px;height:540px;overflow:hidden;margin:14px 0}.sea svg{position:absolute;inset:0;width:100%;height:100%}.isle{position:absolute;width:43%;transform:translate(50%,-50%)!important;margin:0;border-radius:50%;background:#bded99;box-shadow:0 6px #eec879,0 12px #a87346,0 17px 0 5px #ffffff40;padding:5px 0 10px}.isle:disabled{background:#ccdce2;opacity:1}.isle b{display:block;font-size:35px}.current{outline:4px solid white;background:#ffe68c}.panel{background:#f3f9fa;color:#123754;padding:18px;border-radius:24px;margin:16px 0}.opt{width:94%;font-size:22px}.yes{background:#8ee4b0}.no{background:#ffb4ab}.big{font-size:48px}progress{accent-color:#ffca56;width:80%}small{display:block}select{font:inherit;padding:8px}button.current b{animation:bob 2s infinite}@keyframes bob{50%{transform:translateY(-6px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><main id="app"></main><script>
+const app=document.querySelector('main'),names=['سكينة','عبود','رغد'],faces=['👧🏻','👦🏻','👧🏽'],places=['جزيرة الكلمات','قلعة القواعد','غابة الأصوات','مكتبة الأسرار','محطة العلوم'],icons=['🏝️','🏰','🌳','📚','🚀'],themes=['أسرار المحيط','درب الأبطال','حديقة الحيوانات'],pets=['','🐬','🐯','🐰','👑'];
+const banks=[
+['بارد|cold|hot|dry;حار|hot|cold|busy;كبير|big|dry|sunny;جاف|dry|cold|big;لذيذ|tasty|busy|windy',
+'Uranus is ___ than Earth. (cold)|colder|cold|coldest;Jupiter is ___ than Saturn. (big)|bigger|big|biger;My bike is ___ bulky than the cars. (أقل)|less|least|little;My town is ___ peaceful than the city. (أكثر)|more|most|much;This pizza is ___ than that pizza. (tasty)|tastier|tastyer|tasty',
+'b__t 🚤|oa|oe|ee;t__ 🦶|oe|oa|ai;g__t 🐐|oa|oe|oo;Plural of toe → t__s|oe|oa|ou;r__d 🛣️|oa|oe|ee',
+'Mia packed a torch before entering a dark cave. Why?|To see inside|To swim|To eat;Ali missed the bus, so he walked. How did he travel?|On foot|By bus|By car;Sara fed the cat before school. What came first?|Feeding the cat|School|Lunch;The path was wet after the rain. Why was it wet?|It rained|It was sunny|It was long;Tom whispered so the baby could sleep. How did Tom speak?|Quietly|Loudly|Angrily',
+'Which is a producer?|Grass|Rabbit|Fox;Which organ pumps blood?|Heart|Lungs|Brain;Water freezes into…|Ice|Steam|Air;Which planet is closest to the Sun?|Mercury|Earth|Mars;Which animal is a mammal?|Whale|Shark|Eagle'],
+['بارد|cold|hot|big;حار|hot|cold|dry;كبير|big|dry|hot;جاف|dry|cold|big;لذيذ|tasty|big|dry',
+'I ___ happy.|am|is|are;She ___ tall.|is|are|am;We ___ friends.|are|is|am;___ apple|An|A|Two;Two ___|cats|cat|a cat',
+'🐈 _at|c|b|m;🐶 _og|d|p|f;☀️ _un|s|t|r;🐟 _ish|f|d|k;⚽ _all|b|m|t',
+'ذهب سالم إلى الحديقة. أين ذهب؟|الحديقة|البيت|المدرسة;قرأ فهد قصة قبل النوم. ماذا قرأ؟|قصة|رسالة|صحيفة;سقى عمر الزهرة لأنها ذبلت. لماذا سقاها؟|ذبلت|كبرت|تفتحت;ركض الأرنب ولحقت به السلحفاة. من ركض أولًا؟|الأرنب|السلحفاة|الأسد;رسمت نور قمرًا أصفر. ما لونه؟|أصفر|أزرق|أخضر',
+'أيها كوكب؟|الأرض|الشمس|القمر;بماذا نسمع؟|الأذن|العين|الأنف;أيها يبيض؟|الدجاجة|القطة|البقرة;ماذا نشرب عند العطش؟|الماء|الرمل|الملح;ما مصدر ضوء النهار؟|الشمس|القمر|النجوم البعيدة'],
+['أين الأرنب؟|🐰|🐱|🐸;أين القطة؟|🐱|🐶|🦁;أين الأسد؟|🦁|🐸|🐰;أين السمكة؟|🐟|🐶|🐱;أين الفيل؟|🐘|🐰|🐱',
+'أول حرف من رَغَد|ر|ز|د;أول حرف من بَطّة|ب|ت|ث;أول حرف من سَمكة|س|ش|ص;أول حرف من مَوز|م|ن|و;أول حرف من حِصان|ح|خ|ج',
+'🐰 أَرْنَب • أين الراء؟|ر|ز|ب;🌹 وَرْد • أين الراء؟|ر|و|د;🌙 قَمَر • أين الراء؟|ر|ق|م;🍇 عِنَب • أين الباء؟|ب|ن|ع;🐟 سَمَك • أين السين؟|س|م|ك',
+'رأت رغد قطة. ماذا رأت؟|🐱|🐶|🐰;أكل أرنب جزرة. ماذا أكل؟|🥕|🍏|🍌;طار عصفور. من طار؟|🐦|🐘|🐰;نام أسد. من نام؟|🦁|🐱|🐸;قطفت رغد وردة. ماذا قطفت؟|🌹|🌳|🍏',
+'من يسبح في البحر؟|🐟|🐘|🐈;من له خرطوم؟|🐘|🐰|🐟;من يطير؟|🐦|🐘|🐈;من له أذنان طويلتان؟|🐰|🐟|🐍;من يزأر؟|🦁|🐦|🐟']
+].map(b=>b.flatMap((s,j)=>s.split(';').map((v,k)=>({id:j*5+k,p:v.split('|')}))));
+let i=Number(location.search.slice(1))||0;if(![0,1,2].includes(i))i=0;
+const key=n=>'treasure1:'+n,read=n=>JSON.parse(localStorage.getItem(key(n))||'null')||{coins:0,owned:[0],pet:0,level:0,stats:{},days:{}},day=()=>new Date().toLocaleDateString('sv-SE'),save=()=>localStorage.setItem(key(i),JSON.stringify(s)),button=(label,fn,c='')=>'<button class="'+c+'" onclick="'+fn+'">'+label+'</button>';
+let s=read(i),audio,started;
+function show(html){if(audio)audio.pause();app.innerHTML='<nav><a href="./">الرئيسية</a><strong>'+names[i]+' '+faces[i]+pets[s.pet]+'</strong>'+button('الخريطة','map()')+'</nav>'+html;scrollTo(0,0)}
+function due(){return banks[i].filter(q=>s.stats[q.id]?.next<=Date.now())}
+function map(){let h='<h2>'+themes[i]+' · 🪙 '+s.coins+'</h2>'+names.map((n,j)=>button(n,'choose('+j+')',j===i?'gold':'')).join('');
+if(s.task)h+=button('💌 تحدي بابا · '+s.task.length,'start(-2)','gold');
+if(s.run)h+=button('تابع الجولة المحفوظة','ask()','gold');
+if(due().length)h+=button('مراجعة اليوم · '+due().length,'start(-1)');
+h+='<div class="sea"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M74 10 L26 26 74 42 26 58 74 74 26 90" stroke="#fff9" stroke-width="1.2" stroke-dasharray="2 2" fill="none"/></svg>';
+[...places,'التنين الأخير'].forEach((n,j)=>h+='<button style="right:'+(j%2?74:26)+'%;top:'+(10+j*16)+'%" class="isle '+(j===s.level?'current':'')+'" '+(j>s.level?'disabled':'onclick="start('+j+')"')+'><b>'+(j>s.level?'🔒':j===s.level?faces[i]+pets[s.pet]:icons[j]||'🐉')+'</b>'+ (j<s.level?'✓ ':'')+(i===2&&j===1?'قلعة الحروف':n)+'</button>');
+show(h+'</div>'+(s.level===6?'🏆 اكتملت الرحلة!':'افتح المحطة التالية بإتقان ٤ من ٥ أو ٨ من ١٠')+'<div>'+button('🎁 المتجر','shop()')+button('لوحة بابا','dad()')+'</div>')}
+function choose(j){i=j;s=read(i);history.replaceState(null,'','?'+i);map()}
+function shop(){show('<h2>رصيدك 🪙 '+s.coins+'</h2>'+pets.map((p,j)=>button((p||'بدون رفيق')+(s.owned.includes(j)?' ✓':' · ٥ 🪙'),'buy('+j+')')).join(''))}
+function buy(j){if(!s.owned.includes(j)){if(s.coins<5)return alert('اجمع ٥ عملات أولًا');s.coins-=5;s.owned.push(j)}s.pet=j;save();map()}
+
+function mix(a){return a.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
+function weak(j){return mix(banks[i].filter(q=>j<0||Math.floor(q.id/5)===j)).sort((a,b)=>(s.stats[a.id]?.streak||0)-(s.stats[b.id]?.streak||0)).map(q=>q.id)}
+function start(j){if(s.run&&!confirm('استبدال الجولة المحفوظة؟'))return;
+let ids=j===-2?s.task:j===-1?due().map(q=>q.id):weak(j===5?-1:j).slice(0,j===5?10:5);
+s.run={j,ids,idx:0,score:0,miss:[]};save();ask()}
+function ask(){let r=s.run,q=banks[i][r.ids[r.idx]],p=q.p,done=!!r.answer;
+show('<h3>'+(places[r.j]||({5:'🐉 التنين الأخير','-1':'مراجعة اليوم','-2':'تحدي بابا'})[r.j])+' · '+(r.idx+1)+' / '+r.ids.length+'</h3><progress max="'+r.ids.length+'" value="'+(r.idx+Number(done))+'"></progress><section class="panel"><h2 dir="auto">'+p[0]+'</h2>'+mix([1,2,3]).map(k=>'<button dir="auto" class="opt '+(done?k===1?'yes':k===r.answer?'no':'':'')+'" '+(done?'disabled':'onclick="answer('+k+')"')+'>'+p[k]+'</button>').join('')+(done?'<h3>'+(r.answer===1?'أحسنت! 🪙 +١':'الصحيح هو '+p[1])+'</h3>'+(i!==2&&(q.id<5||i===0&&q.id<10)?button('🔊 Heart · بطيء جدًا','hear('+q.id+')'):'')+button('التالي ←','next()','gold'):'')+'</section>');started=Date.now()}
+function hear(id){if(audio)audio.pause();audio=new Audio('sakinah/audio/adjective/heart/'+(id<5?'vocab-'+id+'-base':'answer-o'+(id-5))+'.mp3');audio.playbackRate=.65;audio.play().catch(()=>{if(audio.error)alert('تعذر تشغيل التسجيل')})}
+function answer(k){let r=s.run;if(r.answer)return;r.answer=k;let id=r.ids[r.idx],st=s.stats[id]??={streak:0,n:0,ok:0},d=s.days[day()]??={n:0,ok:0,ms:0};d.ms+=Math.min(90000,Date.now()-started);st.n++;d.n++;
+if(k===1){st.streak++;st.ok++;d.ok++;s.coins++;r.score++}else{st.streak=0;r.miss.push(id)}
+st.next=Date.now()+[0,1,3,7][Math.min(3,st.streak)]*86400000;save();ask()}
+function next(){let r=s.run;delete r.answer;if(++r.idx<r.ids.length){save();return ask()}
+let win=r.score>=r.ids.length*.8,unlock=win&&r.j===s.level;if(unlock)s.level++;
+if(r.j===-2){s.result=r.score+' / '+r.ids.length;s.task=null}
+delete s.run;save();show('<section class="panel"><div class="big">'+(unlock?'🎁':'🌟')+'</div><h1>'+r.score+' من '+r.ids.length+'</h1>'+(unlock?s.level===6?'🏆 هزمت التنين!':'فتحت '+(places[s.level]||'تحدي التنين'):'انتهت الجولة')+r.miss.map(id=>'<p dir="auto">'+banks[i][id].p.slice(0,2).join(' ← ')+'</p>').join('')+'</section>'+(due().length?button('راجع الآن','start(-1)'):'')+button('عودة للخريطة','map()','gold'))}
+function dad(){let h='<h2>لوحة بابا</h2><small>نشاط المغامرة على هذا الجهاز والمتصفح فقط</small>'+names.map((n,j)=>button(n,'parentView('+j+')',i===j?'gold':'')).join('')+'<section class="panel"><h3>'+names[i]+' · الإجابات الصحيحة</h3>';
+places.forEach((p,j)=>{let a=weak(j).map(id=>s.stats[id]).filter(Boolean),n=a.reduce((t,v)=>t+v.n,0);h+='<p>'+p+' · '+(n?Math.round(100*a.reduce((t,v)=>t+v.ok,0)/n)+'٪':'لم يبدأ')+'</p>'});
+h+='<h3>آخر ٧ أيام</h3>';for(let j=6;j>=0;j--){let dt=new Date(Date.now()-86400000*j).toLocaleDateString('sv-SE'),d=s.days[dt];if(d)h+='<div>'+dt+' · '+d.ok+' من '+d.n+' · '+Math.round(d.ms/1000)+' ث</div>'}
+h+='<small>وقت الإجابة التقريبي بحد ٩٠ ثانية للسؤال</small><h3>تحتاج مراجعة</h3>'+banks[i].filter(q=>s.stats[q.id]?.streak===0).map(q=>q.p[0]).join(' • ')+'<h3>تحدي بابا</h3>'+(s.task?'بانتظار الحل':s.result||'')+'<div><select id="subject"><option value="-1">أضعف ١٠ أسئلة</option>'+places.map((p,j)=>'<option value="'+j+'">'+p+'</option>').join('')+'</select>'+button('تعيين التحدي','assign()','gold')+'</div></section>';show(h)}
+function parentView(j){choose(j);dad()}
+function assign(){if(s.run?.j===-2)return alert('يوجد تحدٍ قيد الحل');s.task=weak(+document.querySelector('#subject').value).slice(0,10);save();dad()}
+map()
+</script></html>

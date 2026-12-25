@@ -100,15 +100,15 @@ function show(html){document.body.className='kid'+i;document.body.style.setPrope
 function due(){return banks[i].filter(q=>s.stats[q.id]?.next<=Date.now())}
 function hero(play=false){return '<div class="stage '+(play?'play':'')+'"><canvas width="240" height="300" aria-label="شخصية ثلاثية الأبعاد"></canvas>'+(play?'':'<small>حرّك الشخصية بإصبعك</small>')+'</div>'}
 const labels=[['شفرة الكلمات','لغز المقارنة','الرمز المفقود','أدلة المحققة','مختبر الفضاء','اللغز الأخير'],['سباق الكلمات','جسر الجمل','الحرف الناقص','اقرأ واكتشف','نادي العلوم','كأس الأبطال'],['الحيوانات','الألوان','الأشكال','حروف رغد','نعدّ معًا','حفلة الغابة']];
-function map(){places.splice(0,5,...labels[i].slice(0,5));if(i===2)return garden();let h='<h2>'+themes[i]+' · 🪙 '+s.coins+'</h2>'+names.map((n,j)=>button(n,'choose('+j+')',j===i?'gold':'')).join('');
+function map(){navigateView('map');places.splice(0,5,...labels[i].slice(0,5));if(i===2)return garden();let h='<h2>'+themes[i]+' · 🪙 '+s.coins+'</h2>'+names.map((n,j)=>button(n,'choose('+j+')',j===i?'gold':'')).join('');
 h+=hero()+(!s.run?button(s.level===6?'العب من جديد':('ابدأ · '+labels[i][s.level]),'start('+(s.level%6)+')','gold'):'');if(s.task)h+=button('💌 تحدي بابا · '+s.task.length,'start(-2)','gold');
 if(s.run)h+=button('تابع الجولة المحفوظة','ask()','gold');
 if(due().length)h+=button('مراجعة اليوم · '+due().length,'start(-1)');
 h+='<div class="sea"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M74 10 L26 26 74 42 26 58 74 74 26 90" stroke="#fff9" stroke-width="1.2" stroke-dasharray="2 2" fill="none"/></svg>';
 [...places,labels[i][5]].forEach((n,j)=>h+='<button style="right:'+(j%2?74:26)+'%;top:'+(10+j*16)+'%" class="isle '+(j===s.level?'current':'')+'" '+(j>s.level?'disabled':'onclick="start('+j+')"')+'><b>'+(j>s.level?'🔒':(i===2?['🐇','🦋','🌻','📖','🐣','🎈'][j]:icons[j]||'🏆'))+'</b>'+ (j<s.level?'✓ ':'')+(i===2&&j===1?'قلعة الحروف':n)+'</button>');
 show(h+'</div>'+(s.level===6?'🏆 اكتملت الرحلة!':['للفتح ٤ من ٥ · النهائي ٨ من ١٠','للفتح ٣ من ٤ · النهائي ٦ من ٨','للفتح ٢ من ٣ · النهائي ٣ من ٥'][i])+'<div>'+button('🎁 المتجر','shop()')+button('لوحة بابا','dad()')+'</div>')}
-function choose(j){i=j;s=read(i);history.replaceState(null,'','?'+i);map()}
-function shop(){show('<h2>رصيدك 🪙 '+s.coins+'</h2>'+pets.map((p,j)=>button((p||'بدون رفيق')+(s.owned.includes(j)?' ✓':' · ٥ 🪙'),'buy('+j+')')).join(''))}
+function choose(j){i=j;s=read(i);history.replaceState({questView:currentView},'','?'+i);map()}
+function shop(){navigateView('shop');show('<h2>رصيدك 🪙 '+s.coins+'</h2>'+pets.map((p,j)=>button((p||'بدون رفيق')+(s.owned.includes(j)?' ✓':' · ٥ 🪙'),'buy('+j+')')).join(''))}
 function buy(j){if(!s.owned.includes(j)){if(s.coins<5)return alert('اجمع ٥ عملات أولًا');s.coins-=5;s.owned.push(j)}s.pet=j;save();map()}
 
 function mix(a){return a.map(v=>[Math.random(),v]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
@@ -116,7 +116,7 @@ function weak(j){return mix(banks[i].filter(q=>j<0||Math.floor(q.id/5)===j)).sor
 function start(j){if(s.level===6&&j===0&&!s.run){if(!confirm('بدء رحلة جديدة مع الاحتفاظ بالعملات وسجل التعلّم؟'))return;s.level=0;}if(s.run&&!confirm('استبدال الجولة المحفوظة؟'))return;
 let ids=j===-2?s.task:j===-1?due().map(q=>q.id):weak(j===5?-1:j).slice(0,j===5?[10,8,5][i]:[5,4,3][i]);
 if(i===2)ids=ids.slice(0,3);s.run={j,ids,idx:0,score:0,miss:[]};save();ask()}
-function ask(){if(i===2)return tiny();let r=s.run,q=banks[i][r.ids[r.idx]],p=q.p,done=!!r.answer;if(!r.options){r.options=mix(i===2?[1,Math.random()<.5?2:3]:[1,2,3]);save()}
+function ask(){navigateView('play');if(i===2)return tiny();let r=s.run,q=banks[i][r.ids[r.idx]],p=q.p,done=!!r.answer;if(!r.options){r.options=mix(i===2?[1,Math.random()<.5?2:3]:[1,2,3]);save()}
 show(hero(true)+'<h3>'+(places[r.j]||({5:labels[i][5],'-1':'مراجعة اليوم','-2':'تحدي بابا'})[r.j])+' · '+(r.idx+1)+' / '+r.ids.length+'</h3><progress max="'+r.ids.length+'" value="'+(r.idx+Number(done))+'"></progress><section class="panel"><h2 dir="auto">'+p[0]+'</h2>'+r.options.map(k=>'<button dir="auto" class="opt '+(done?k===1?'yes':k===r.answer?'no':'':'')+'" '+(done?'disabled':'onclick="answer('+k+')"')+'>'+p[k]+'</button>').join('')+(done?'<h3>'+(r.answer===1?'أحسنت! 🪙 +١':'الصحيح هو '+p[1])+'</h3>'+(i!==2&&(q.id<5||i===0&&q.id<10)?button('🔊 Heart · بطيء جدًا','hear('+q.id+')'):'')+button('التالي ←','next()','gold'):'')+'</section>');started=Date.now()}
 function hear(id){if(audio)audio.pause();audio=new Audio('https://anesthesiologist20.github.io/kids-learn-2/sakinah/audio/adjective/heart/'+(id<5?'vocab-'+id+'-base':'answer-o'+(id-5))+'.mp3');audio.playbackRate=.65;audio.play().catch(()=>{if(audio.error)alert('تعذر تشغيل التسجيل')})}
 function answer(k){let r=s.run;if(r.answer)return;r.answer=k;let id=r.ids[r.idx],st=s.stats[id]??={streak:0,n:0,ok:0},d=s.days[day()]??={n:0,ok:0,ms:0};d.ms+=Math.min(90000,Date.now()-started);st.n++;d.n++;
@@ -128,11 +128,26 @@ function next(){let r=s.run;delete r.answer;delete r.options;delete r.retry;if(+
 let win=r.score>=Math.ceil(r.ids.length*[.8,.75,.6][i]),unlock=win&&r.j===s.level;if(unlock)s.level++;
 if(r.j===-2){s.result=r.score+' / '+r.ids.length;s.task=null}
 delete s.run;save();if(i===2)return show(hero()+'<h1>أحسنتِ يا رغد!</h1><div class="lights">'+"⭐".repeat(r.ids.length)+"</div>"+button("🌷 الحديقة","map()","gold go")+(r.j>=0?button("🔄 مرّة ثانية","start("+r.j+")"):""));show('<section class="panel"><div class="big">'+(unlock?'🎁':'🌟')+'</div><h1>'+r.score+' من '+r.ids.length+'</h1>'+(unlock?s.level===6?'🏆 أنهيت الرحلة!':'فتحت '+(places[s.level]||labels[i][5]):'انتهت الجولة')+r.miss.map(id=>'<p dir="auto">'+banks[i][id].p.slice(0,2).join(' ← ')+'</p>').join('')+'</section>'+(due().length?button('راجع الآن','start(-1)'):'')+button('عودة للخريطة','map()','gold'))}
-function dad(){places.splice(0,5,...labels[i].slice(0,5));let h='<h2>لوحة بابا</h2><small>نشاط المغامرة على هذا الجهاز والمتصفح فقط</small>'+names.map((n,j)=>button(n,'parentView('+j+')',i===j?'gold':'')).join('')+'<section class="panel"><h3>'+names[i]+' · الإجابات الصحيحة</h3>';
+function dad(){navigateView('dad');places.splice(0,5,...labels[i].slice(0,5));let h='<h2>لوحة بابا</h2><small>نشاط المغامرة على هذا الجهاز والمتصفح فقط</small>'+names.map((n,j)=>button(n,'parentView('+j+')',i===j?'gold':'')).join('')+'<section class="panel"><h3>'+names[i]+' · الإجابات الصحيحة</h3>';
 places.forEach((p,j)=>{let a=weak(j).map(id=>s.stats[id]).filter(Boolean),n=a.reduce((t,v)=>t+v.n,0);h+='<p>'+p+' · '+(n?Math.round(100*a.reduce((t,v)=>t+v.ok,0)/n)+'٪':'لم يبدأ')+'</p>'});
 h+='<h3>آخر ٧ أيام</h3>';for(let j=6;j>=0;j--){let dt=new Date(Date.now()-86400000*j).toLocaleDateString('sv-SE'),d=s.days[dt];if(d)h+='<div>'+dt+' · '+d.ok+' من '+d.n+' · '+Math.round(d.ms/1000)+' ث</div>'}
 h+='<small>وقت الإجابة التقريبي بحد ٩٠ ثانية للسؤال</small><h3>تحتاج مراجعة</h3>'+banks[i].filter(q=>s.stats[q.id]?.streak===0).map(q=>q.p[0]).join(' • ')+'<h3>تحدي بابا</h3>'+(s.task?'بانتظار الحل':s.result||'')+'<div><select id="subject"><option value="-1">مراجعة مخصصة</option>'+places.map((p,j)=>'<option value="'+j+'">'+p+'</option>').join('')+'</select>'+button('تعيين التحدي','assign()','gold')+'</div></section>';show(h)}
 function parentView(j){choose(j);dad()}
 function assign(){if(s.run?.j===-2)return alert('يوجد تحدٍ قيد الحل');s.task=weak(+document.querySelector('#subject').value).slice(0,i===2?3:10);save();dad()}
+let currentView='map', restoringView=false;
+function navigateView(view){
+ if(restoringView||view===currentView)return;
+ if(view==='map'){history.back();currentView='map';return}
+ if(currentView==='map')history.pushState({questView:view},'');
+ else history.replaceState({questView:view},'');
+ currentView=view;
+}
+history.replaceState({questView:'map'},'');
+window.addEventListener('popstate',e=>{
+ if(!e.state?.questView)return;
+ restoringView=true;currentView=e.state.questView;
+ try{if(currentView==='shop')shop();else if(currentView==='dad')dad();else if(currentView==='play'&&s.run)ask();else map()}
+ finally{restoringView=false}
+});
 map()
 </script></html>
